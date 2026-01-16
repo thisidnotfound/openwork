@@ -377,6 +377,10 @@ export class OpenCodeAdapter extends EventEmitter<OpenCodeAdapterEvents> {
       env.XAI_API_KEY = apiKeys.xai;
       console.log('[OpenCode CLI] Using xAI API key from settings');
     }
+    if (apiKeys.openrouter) {
+      env.OPENROUTER_API_KEY = apiKeys.openrouter;
+      console.log('[OpenCode CLI] Using OpenRouter API key from settings');
+    }
 
     // Set Ollama host if configured
     const selectedModel = getSelectedModel();

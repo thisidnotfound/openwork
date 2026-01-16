@@ -2,7 +2,7 @@
  * Provider and model configuration types for multi-provider support
  */
 
-export type ProviderType = 'anthropic' | 'openai' | 'google' | 'xai' | 'ollama' | 'custom';
+export type ProviderType = 'anthropic' | 'openai' | 'google' | 'xai' | 'openrouter' | 'ollama' | 'custom';
 
 export interface ProviderConfig {
   id: ProviderType;
@@ -145,6 +145,47 @@ export const DEFAULT_PROVIDERS: ProviderConfig[] = [
         provider: 'xai',
         fullId: 'xai/grok-3',
         contextWindow: 131000,
+        supportsVision: false,
+      },
+    ],
+  },
+  {
+    id: 'openrouter',
+    name: 'OpenRouter',
+    requiresApiKey: true,
+    apiKeyEnvVar: 'OPENROUTER_API_KEY',
+    baseUrl: 'https://openrouter.ai/api',
+    models: [
+      {
+        id: 'anthropic/claude-sonnet-4',
+        displayName: 'Claude Sonnet 4 (via OpenRouter)',
+        provider: 'openrouter',
+        fullId: 'openrouter/anthropic/claude-sonnet-4',
+        contextWindow: 200000,
+        supportsVision: true,
+      },
+      {
+        id: 'openai/gpt-4o',
+        displayName: 'GPT-4o (via OpenRouter)',
+        provider: 'openrouter',
+        fullId: 'openrouter/openai/gpt-4o',
+        contextWindow: 128000,
+        supportsVision: true,
+      },
+      {
+        id: 'google/gemini-2.0-flash-001',
+        displayName: 'Gemini 2.0 Flash (via OpenRouter)',
+        provider: 'openrouter',
+        fullId: 'openrouter/google/gemini-2.0-flash-001',
+        contextWindow: 1000000,
+        supportsVision: true,
+      },
+      {
+        id: 'meta-llama/llama-3.3-70b-instruct',
+        displayName: 'Llama 3.3 70B (via OpenRouter)',
+        provider: 'openrouter',
+        fullId: 'openrouter/meta-llama/llama-3.3-70b-instruct',
+        contextWindow: 131072,
         supportsVision: false,
       },
     ],
